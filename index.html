@@ -9,6 +9,32 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest?v=2">
 <meta name="theme-color" content="#b8431f">
+<script>
+/* When framed, push this site's favicon up to the outer (top) page's <head>. */
+(function(){
+ if(window.top===window.self)return;
+ var o=location.origin,ICONS=[
+  {rel:'icon',href:o+'/favicon.ico?v=2',sizes:'any'},
+  {rel:'shortcut icon',href:o+'/favicon.ico?v=2'},
+  {rel:'icon',type:'image/png',sizes:'32x32',href:o+'/favicon-32.png?v=2'},
+  {rel:'icon',type:'image/png',sizes:'512x512',href:o+'/icon-512.png?v=2'},
+  {rel:'apple-touch-icon',sizes:'180x180',href:o+'/apple-touch-icon.png?v=2'}];
+ function apply(d){
+  d.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(function(l){l.remove()});
+  ICONS.forEach(function(i){var l=d.createElement('link');for(var k in i)l.setAttribute(k,i[k]);d.head.appendChild(l)});
+ }
+ function send(){
+  var msg={type:'kathavansh:favicon',icons:ICONS,title:document.title};
+  /* Same-origin outer page: write the icons into its head directly. */
+  try{var t=window.top.document;if(t&&t.head){apply(t);return}}catch(e){}
+  /* Cross-origin outer page: ask it to apply them (needs /favicon-bridge.js there). */
+  try{window.top.postMessage(msg,'*');if(window.parent!==window.top)window.parent.postMessage(msg,'*')}catch(e){}
+ }
+ send();
+ addEventListener('load',send);
+ addEventListener('message',function(e){if(e.data==='kathavansh:favicon?')send()});
+})();
+</script>
 <title>KathaVansh – Publish Your Story</title>
 <meta name="claude:search" content="KathaVansh is a story publishing platform for authors in India. Visitors compare publishing packages, get AI suggestions for their book, and send a project request by WhatsApp or email. Warm, editorial look. Similar to a self-publishing service website.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
