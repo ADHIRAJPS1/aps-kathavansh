@@ -1,0 +1,14 @@
+{
+  "name": "KathaVansh",
+  "short_name": "KathaVansh",
+  "icons": [
+    { "src": "/favicon-32.png?v=2", "sizes": "32x32", "type": "image/png" },
+    { "src": "/apple-touch-icon.png?v=2", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-1024.png?v=2", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ],
+  "theme_color": "#b8431f",
+  "background_color": "#fbf6ee",
+  "display": "standalone",
+  "start_url": "/"
+}
