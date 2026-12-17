@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="/favicon.ico?v=2" sizes="any">
-<link rel="shortcut icon" href="/favicon.ico?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
-<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="icon" href="./favicon.ico?v=2" sizes="any">
+<link rel="shortcut icon" href="./favicon.ico?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest?v=2">
 <meta name="theme-color" content="#b8431f">
 <script>
@@ -14,11 +14,11 @@
 (function(){
  if(window.top===window.self)return;
  var o=location.origin,ICONS=[
-  {rel:'icon',href:o+'/favicon.ico?v=2',sizes:'any'},
-  {rel:'shortcut icon',href:o+'/favicon.ico?v=2'},
-  {rel:'icon',type:'image/png',sizes:'32x32',href:o+'/favicon-32.png?v=2'},
-  {rel:'icon',type:'image/png',sizes:'512x512',href:o+'/icon-512.png?v=2'},
-  {rel:'apple-touch-icon',sizes:'180x180',href:o+'/apple-touch-icon.png?v=2'}];
+  {rel:'icon',href:o+'./favicon.ico?v=2',sizes:'any'},
+  {rel:'shortcut icon',href:o+'./favicon.ico?v=2'},
+  {rel:'icon',type:'image/png',sizes:'32x32',href:o+'./favicon-32.png?v=2'},
+  {rel:'icon',type:'image/png',sizes:'512x512',href:o+'./icon-512.png?v=2'},
+  {rel:'apple-touch-icon',sizes:'180x180',href:o+'./apple-touch-icon.png?v=2'}];
  function apply(d){
   d.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(function(l){l.remove()});
   ICONS.forEach(function(i){var l=d.createElement('link');for(var k in i)l.setAttribute(k,i[k]);d.head.appendChild(l)});
